@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>Teacher Helper AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><b>Teacher Helper</b><small>AI WORKSPACE</small></div></div>
+      <nav>
+        <button class="nav-item active" data-page="home">⌂ <span>Bosh sahifa</span></button>
+        <button class="nav-item" data-page="tests">▤ <span>AI test yaratish</span></button>
+        <button class="nav-item" data-page="lessons">▧ <span>Dars materiallari</span></button>
+        <button class="nav-item" data-page="library">▣ <span>Mening kutubxonam</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Sozlamalar</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Lokal rejim faol <small>Ma'lumotlar shu qurilmada saqlanadi</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Menyu">☰</button>
+        <div><span class="eyebrow">AI TA'LIM YORDAMCHISI</span><h1 id="pageTitle">Bosh sahifa</h1></div>
+        <div class="top-actions"><span class="connection"><i></i> <span id="aiStatus">AI ulanmagan</span></span><button class="avatar" data-goto="settings">TH</button></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill">✦ SMART TEACHING ASSISTANT</span><h2>Dars tayyorlashni<br><em>aqlliroq</em> boshlang.</h2><p>Testlar, dars ishlanmalari va o‘quv materiallarini bir joyda yarating va saqlang.</p><div class="hero-actions"><button class="btn primary" data-goto="tests">＋ Test yaratish</button><button class="btn ghost" data-goto="lessons">Dars materiali →</button></div></div>
+          <div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="glass-card"><div class="spark">✦</div><b>AI</b><span>TEACHER<br>ASSISTANT</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">ISH JARAYONI</span><h2>Tezkor amallar</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-goto="tests"><span class="quick-icon purple">▤</span><b>AI test yaratish</b><small>Mavzu va darajani kiriting</small><span class="arrow">↗</span></button>
+          <button class="quick-card" data-goto="lessons"><span class="quick-icon blue">▧</span><b>Dars ishlanmasi</b><small>Mukammal dars rejasini oling</small><span class="arrow">↗</span></button>
+          <button class="quick-card" data-goto="library"><span class="quick-icon green">▣</span><b>Kutubxona</b><small>Saqlangan materiallar</small><span class="arrow">↗</span></button>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">OXIRGI ISHLAR</span><h2>So‘nggi materiallar</h2></div><button class="text-btn" data-goto="library">Barchasi →</button></div>
+        <div id="recentList" class="recent-list"><div class="empty-state">Hozircha material yo‘q. Birinchi testingizni yarating.</div></div>
+      </section>
+
+      <section class="page" id="page-tests">
+        <div class="intro"><span class="pill">✦ AI GENERATOR</span><h2>Test yaratuvchi</h2><p>Fan, mavzu va savollar sonini belgilang. AI siz uchun test tayyorlaydi.</p></div>
+        <div class="workspace-grid">
+          <form class="panel form-panel" id="testForm">
+            <label>Fan nomi<input id="testSubject" required placeholder="Masalan: SAT Math, Ingliz tili, Biologiya"></label>
+            <label>Mavzu<input id="testTopic" required placeholder="Masalan: Linear equations"></label>
+            <div class="two-col"><label>Daraja<select id="testLevel"><option>Oson</option><option selected>O‘rta</option><option>Qiyin</option><option>Aralash</option></select></label><label>Savollar soni<select id="testCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option></select></label></div>
+            <label>Qo‘shimcha talab <textarea id="testExtra" rows="3" placeholder="Masalan: 4 ta variant, javoblar kaliti va qisqa izohlar bilan"></textarea></label>
+            <button class="btn primary full" type="submit" id="testSubmit">✦ Test yaratish</button>
+          </form>
+          <div class="panel output-panel"><div class="output-head"><div><span class="eyebrow">NATIJA</span><h3>Yaratilgan test</h3></div><button class="btn small ghost" id="copyTest">Nusxalash</button></div><div id="testOutput" class="output-content"><div class="placeholder"><span>✧</span><b>Natija shu yerda chiqadi</b><small>Chap tomondagi formani to‘ldirib, test yarating.</small></div></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-lessons">
+        <div class="intro"><span class="pill">✦ LESSON BUILDER</span><h2>Dars materiallari</h2><p>Dars rejasi, tushuntirish, mashqlar va uy vazifasini yarating.</p></div>
+        <div class="workspace-grid">
+          <form class="panel form-panel" id="lessonForm">
+            <label>Fan nomi<input id="lessonSubject" required placeholder="Masalan: Matematika"></label>
+            <label>Dars mavzusi<input id="lessonTopic" required placeholder="Masalan: Kvadrat tenglamalar"></label>
+            <div class="two-col"><label>Sinf / daraja<input id="lessonGrade" placeholder="Masalan: 9-sinf"></label><label>Dars davomiyligi<select id="lessonDuration"><option>30 daqiqa</option><option selected>45 daqiqa</option><option>60 daqiqa</option><option>90 daqiqa</option></select></label></div>
+            <label>Uslub / talab<textarea id="lessonExtra" rows="3" placeholder="Masalan: interaktiv metodlar, real hayotiy misollar"></textarea></label>
+            <button class="btn primary full" type="submit" id="lessonSubmit">✦ Dars materialini yaratish</button>
+          </form>
+          <div class="panel output-panel"><div class="output-head"><div><span class="eyebrow">NATIJA</span><h3>Dars materiali</h3></div><button class="btn small ghost" id="copyLesson">Nusxalash</button></div><div id="lessonOutput" class="output-content"><div class="placeholder"><span>✧</span><b>Dars materialingiz shu yerda</b><small>Mavzuni kiriting va yaratishni boshlang.</small></div></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="intro"><span class="pill">✦ PERSONAL LIBRARY</span><h2>Mening kutubxonam</h2><p>Yaratgan barcha test va dars materiallaringiz shu yerda saqlanadi.</p></div>
+        <div class="library-toolbar"><input id="librarySearch" placeholder="Material qidirish..."><span id="libraryCount">0 ta material</span></div>
+        <div id="libraryList" class="library-list"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="intro"><span class="pill">✦ CONFIGURATION</span><h2>Sozlamalar</h2><p>AI xizmatini ulash va ilova ma'lumotlarini boshqarish.</p></div>
+        <div class="panel settings-panel">
+          <div class="setting-title"><div class="quick-icon purple">✦</div><div><b>Google Gemini AI</b><small>AI test va dars materiallari uchun</small></div><span class="setting-badge" id="keyBadge">Ulanmagan</span></div>
+          <p class="notice">Gemini API kalitini kiriting. Kalit ushbu brauzer sessiyasida saqlanadi va sahifa yopilganda o‘chadi. Uni hech kimga yubormang.</p>
+          <label>Gemini API Key<input id="apiKeyInput" type="password" autocomplete="off" placeholder="Gemini API kalitingiz"></label>
+          <div class="setting-actions"><button class="btn primary" id="saveKey">Kalitni ulash</button><button class="btn ghost" id="removeKey">Kalitni o‘chirish</button><a class="text-btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">API kalit olish ↗</a></div>
+          <div class="divider"></div>
+          <div class="setting-title"><div class="quick-icon green">▣</div><div><b>Mahalliy ma'lumotlar</b><small>Materiallar faqat shu brauzerda saqlanadi</small></div></div>
+          <p class="notice">Brauzer ma'lumotlarini tozalash yoki boshqa qurilmadan foydalanish saqlangan materiallarni yo‘qotishi mumkin.</p>
+          <button class="btn danger" id="clearLibrary">Barcha materiallarni o‘chirish</button>
+        </div>
+        <div class="panel warning-panel"><b>Maxfiylik eslatmasi</b><p>Bu versiya shaxsiy foydalanish va sinov uchun. Brauzerdan Gemini API chaqirilgani sababli kalit texnik jihatdan foydalanuvchi tomonidan ko‘rinishi mumkin. Saytni ommaga tarqatishdan oldin API kalitni server tomonda saqlaydigan backend ulash zarur.</p></div>
+      </section>
+      <footer>TEACHER HELPER AI <span>•</span> Ta'lim uchun yaratilgan</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
